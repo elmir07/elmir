@@ -1,0 +1,210 @@
+/* ===========================
+   Ümumi Stil
+   =========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Arxa plan rəng animasiyası */
+@keyframes bgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+body {
+  background: linear-gradient(135deg, #001100, #298c92, #2e2e2e, #002200);
+  background-size: 400% 400%;
+  animation: bgShift 20s ease infinite;
+  color: #f0f0f0;
+  line-height: 1.6;
+  text-align: center;
+  transition: background-color 0.5s ease;
+}
+
+/* Başlıq animasiyası */
+@keyframes fadeSlideBounce {
+  0% { opacity: 0; transform: translateY(-40px); }
+  60% { opacity: 1; transform: translateY(15px); }
+  80% { transform: translateY(-5px); }
+  100% { transform: translateY(0); }
+}
+
+.header {
+  padding: 30px 20px;
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(8px);
+  animation: fadeSlideBounce 1.5s ease forwards;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  user-select: none;
+}
+
+.header h1 {
+  font-size: 2.8rem;
+  color: #c9b500;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7);
+}
+
+.header p {
+  font-size: 1.3rem;
+  margin-top: 8px;
+  color: #ffffff;
+  font-style: italic;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* ===========================
+   Profil Slider
+   =========================== */
+.photo-slider {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 25px;
+  border-radius: 50%;
+  border: 6px solid #fffacd;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 255, 17, 0.6);
+}
+
+.photo-slider img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  animation: sliderAnimation 12s infinite;
+}
+
+.photo-slider img:nth-child(1) { animation-delay: 0s; }
+.photo-slider img:nth-child(2) { animation-delay: 4s; }
+.photo-slider img:nth-child(3) { animation-delay: 8s; }
+
+@keyframes sliderAnimation {
+  0% { opacity: 0; transform: scale(1); }
+  8% { opacity: 1; transform: scale(1.05); }
+  33% { opacity: 1; transform: scale(1.05); }
+  41% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+/* Slider hover effekti */
+.photo-slider:hover img {
+  animation-play-state: paused;
+  transform: scale(1.1);
+  box-shadow: 0 25px 60px rgba(255, 69, 58, 1);
+}
+
+/* ===========================
+   Bölmələr
+   =========================== */
+.section {
+  padding: 55px 25px;
+  background: rgba(255,255,255,0.07);
+  margin: 25px auto;
+  border-radius: 18px;
+  width: 90%;
+  max-width: 800px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  color: #e6e6e6;
+}
+
+.section:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 40px rgba(255, 255, 150, 0.3);
+  background: rgba(255,255,255,0.12);
+}
+
+/* Animasiya başlıqlar */
+.animated-title span {
+  opacity: 0;
+  display: inline-block;
+  transform: translateY(-20px);
+  animation: dropLetter 0.5s forwards;
+  color: #ffe749;
+}
+
+@keyframes dropLetter {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Bacarıqlar */
+@keyframes skillRotateColor {
+  0% { transform: rotate(0deg); background: rgba(255,255,255,0.2); color: #ffffff; }
+  50% { transform: rotate(5deg); background: #000000; color: #ffffff; }
+  100% { transform: rotate(0deg); background: rgba(255, 255, 255, 0.2); color: #fff; }
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  list-style: none;
+  font-weight: 600;
+}
+
+.skills li {
+  padding: 10px 18px;
+  border-radius: 22px;
+  cursor: default;
+  transition: background 0.4s ease, color 0.4s ease;
+  animation: skillRotateColor 6s ease-in-out infinite;
+  user-select: none;
+}
+
+.skills li:hover {
+  background: #fffacd;
+  color: #222;
+  animation-play-state: paused;
+  transform: scale(1.1);
+  box-shadow: 0 6px 15px rgba(255, 255, 150, 0.7);
+}
+
+/* Layihə kartları */
+.project-card {
+  background: rgba(0,0,0,0.25);
+  padding: 15px;
+  border-radius: 15px;
+  margin: 12px 0;
+  transition: background 0.4s ease, box-shadow 0.3s ease;
+  cursor: default;
+  user-select: none;
+}
+
+.project-card:hover {
+  background: rgba(255,255,255,0.18);
+  box-shadow: 0 8px 25px rgba(255, 255, 150, 0.4);
+  transform: translateX(5px);
+}
+
+/* Əlaqə */
+#contact ul { list-style: none; padding: 0; }
+#contact li { margin: 10px 0; font-size: 1.15rem; color: #fafafa; }
+#contact a {
+  color: #fff5b1;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+#contact a:hover { color: #ffd000; text-decoration: underline; }
+
+/* Footer */
+.footer {
+  padding: 25px;
+  background: rgba(0,0,0,0.3);
+  margin-top: 40px;
+  color: #ddd;
+  font-size: 0.95rem;
+  user-select: none;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+  border-radius: 10px 10px 0 0;
+}
